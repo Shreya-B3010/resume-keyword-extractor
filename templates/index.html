@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume Keyword Extractor</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="brand-mark" aria-hidden="true">RK</div>
+    <div>
+      <h1>Resume Keyword Extractor</h1>
+      <p>Analyze skills, keywords, and job-fit with NLP</p>
+    </div>
+  </div>
+</header>
+<main>
+  <form id="form">
+    <div class="card">
+      <h2>1. Your resume</h2>
+      <label for="file">Upload PDF, DOCX or TXT (max 5 MB)</label>
+      <input type="file" id="file" name="resume" accept=".pdf,.docx,.txt">
+      <label for="text">or paste the text</label>
+      <textarea id="text" name="resume_text" rows="9" placeholder="Paste resume text here"></textarea>
+    </div>
+    <div class="card">
+      <h2>2. Job description <small>(optional)</small></h2>
+      <label for="jd">Paste it to get a match score</label>
+      <textarea id="jd" name="job_description" rows="9" placeholder="Paste job description here"></textarea>
+      <label for="top">Number of keywords: <b id="topval">20</b></label>
+      <input type="range" id="top" name="top_n" min="5" max="40" value="20">
+    </div>
+    <div class="actions">
+      <button type="submit" id="go">Analyze resume</button>
+      <button type="button" class="ghost" id="sample">Load sample</button>
+      <button type="reset" class="ghost">Clear</button>
+    </div>
+    <p id="error" role="alert" hidden></p>
+  </form>
+
+  <section id="results" hidden>
+    <div class="scores" id="scores"></div>
+    <div class="grid">
+      <div class="card"><h2>Candidate details</h2><dl id="details"></dl></div>
+      <div class="card"><h2>Skills found</h2><div id="skills"></div></div>
+    </div>
+    <div class="card" id="matchcard"><h2>Job match</h2><div id="match"></div></div>
+    <div class="card"><h2>Top keywords</h2>
+      <div class="scroll"><table><thead><tr><th>#</th><th>Keyword</th><th>Score</th><th>TF-IDF</th><th>TextRank</th><th>RAKE</th><th>Count</th></tr></thead><tbody id="kw"></tbody></table></div>
+      <div class="actions"><button type="button" id="csv">Download CSV</button><button type="button" class="ghost" id="json">Download JSON</button></div>
+    </div>
+    <div class="card"><h2>Resume quality checklist</h2><ul id="checks"></ul></div>
+    <details class="card"><summary>Extracted text</summary><pre id="raw"></pre></details>
+  </section>
+</main>
+<footer>Files are processed in memory and not saved.</footer>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

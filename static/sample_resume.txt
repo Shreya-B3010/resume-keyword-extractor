@@ -1,0 +1,32 @@
+Priya Sharma
+Email: priya.sharma@example.com | Phone: +91 98765 43210
+linkedin.com/in/priya-sharma-demo | github.com/priya-demo
+
+Career Objective
+Computer science graduate interested in natural language processing and machine learning roles.
+
+Skills
+Languages: Python, Java, C, SQL, JavaScript
+Libraries: Pandas, NumPy, Scikit-learn, TensorFlow, NLTK
+Web: HTML, CSS, Flask, REST API
+Tools: Git, MySQL, Power BI
+Soft skills: Communication, Teamwork, Problem Solving
+
+Experience
+Data Science Intern, ABC Analytics
+Developed a sentiment analysis model for customer reviews using Python and Scikit-learn.
+Improved classification accuracy by 12% through text preprocessing and feature engineering.
+Built dashboards in Power BI for data visualization and weekly reporting.
+
+Projects
+Spam Email Classifier
+Designed a text classification pipeline with TF-IDF vectorization and Naive Bayes.
+Student Chatbot
+Created a Flask chatbot that answers admission questions using natural language processing.
+
+Education
+B.Tech in Computer Science, XYZ University, 2026, CGPA 8.4
+Class XII, City Public School, 2022
+
+Certifications
+Machine Learning Foundations

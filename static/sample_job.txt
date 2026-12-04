@@ -1,0 +1,4 @@
+We are hiring a Junior NLP Engineer. The candidate should have strong Python skills and experience in
+natural language processing, machine learning and text classification. Knowledge of Scikit-learn,
+PyTorch, spaCy, SQL, Docker, AWS and REST API development is required. Good communication and
+problem solving skills. Experience with text preprocessing and feature engineering is a plus.
