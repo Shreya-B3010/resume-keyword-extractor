@@ -8,6 +8,7 @@ sys.path.insert(0, str(ROOT))
 
 from docx import Document
 from reportlab.pdfgen import canvas
+from streamlit.testing.v1 import AppTest
 
 from app import app
 from nlp.entities import find_skills
@@ -26,6 +27,16 @@ class Tests(unittest.TestCase):
 
     def test_home(self):
         self.assertEqual(self.client.get("/").status_code, 200)
+
+    def test_streamlit_load_sample(self):
+        app_test = AppTest.from_file(str(ROOT / "streamlit_app.py")).run(timeout=15)
+        self.assertFalse(app_test.exception)
+
+        app_test.button[1].click().run(timeout=15)
+
+        self.assertFalse(app_test.exception)
+        self.assertEqual(app_test.text_area[0].value, RESUME)
+        self.assertEqual(app_test.text_area[1].value, JOB)
 
     def test_text_analysis(self):
         d = self.post(resume_text=RESUME, job_description=JOB).get_json()

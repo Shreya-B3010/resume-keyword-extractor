@@ -66,13 +66,16 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+if "resume_upload_version" not in st.session_state:
+    st.session_state["resume_upload_version"] = 0
+
 with st.sidebar:
     st.subheader("Analysis settings")
     top_n = st.slider("Number of keywords", min_value=5, max_value=40, value=20)
     st.caption("PDF, DOCX and TXT are supported. Files are processed in memory.")
     if st.button("Load sample", use_container_width=True):
         sample_dir = Path(__file__).resolve().parent / "samples"
-        st.session_state["resume_file"] = None
+        st.session_state["resume_upload_version"] += 1
         st.session_state["resume_text"] = (sample_dir / "sample_resume.txt").read_text(
             encoding="utf-8"
         )
@@ -92,7 +95,7 @@ with st.form("resume_analysis"):
         uploaded_file = st.file_uploader(
             "Upload a PDF, DOCX or TXT file (max 5 MB)",
             type=["pdf", "docx", "txt"],
-            key="resume_file",
+            key=f"resume_file_{st.session_state['resume_upload_version']}",
         )
         resume_text = st.text_area(
             "Or paste your resume",
