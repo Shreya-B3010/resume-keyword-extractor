@@ -3,6 +3,14 @@
 A web application that reads a resume (PDF, DOCX or text), extracts keywords and skills
 with Natural Language Processing, and compares it with a job description.
 
+## Live app
+Try the deployed app at [Resume Keyword Extractor](https://resume-keyword-extractor-fsbfyudbkhnaxt4rfvblkf.streamlit.app/).
+It is hosted on Streamlit Community Cloud; the first load after a period of inactivity
+may take a little longer.
+
+The source is in the [GitHub repository](https://github.com/Shreya-B3010/resume-keyword-extractor).
+Pushing changes to `main` triggers a redeploy.
+
 ## Run for a presentation (Windows)
 1. Install Python 3.9 or newer.
 2. Double-click `run_presentation.bat`. On first launch it creates a private Python
@@ -14,8 +22,8 @@ with Natural Language Processing, and compares it with a job description.
 You can also run it from a terminal with `pip install -r requirements.txt` followed by
 `streamlit run streamlit_app.py`.
 
-## Put it online for a shareable link
-To keep the app available when your computer is off, deploy it to Streamlit Community
+## Deploy your own copy
+To host another copy independently of this deployment, deploy it to Streamlit Community
 Cloud:
 1. Upload the contents of this project folder to a GitHub repository. Do not include
    `.venv`; it is excluded by `.gitignore`.
